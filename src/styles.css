@@ -71,7 +71,7 @@ a { color: inherit; text-decoration: none; }
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.27'/%3E%3C/svg%3E");
 }
 .coffee-scene-layer {
-  position: fixed; z-index: 2; top: 0; left: 0; width: 0; height: 0;
+  position: fixed; z-index: 1; top: 0; left: 0; width: 0; height: 0;
   overflow: visible; pointer-events: none;
 }
 .coffee-canvas {
@@ -111,20 +111,20 @@ h1, h2, blockquote { font-family: "Playfair Display", Georgia, serif; font-weigh
 .text-link { color: rgba(244,237,227,.72); }
 .hero-note {
   display: flex; align-items: center; gap: 13px; margin-top: 89px;
-  color: rgba(244,237,227,.49); font-size: 8px; letter-spacing: .19em;
+  color: rgba(244,237,227,.72); font-size: 8px; letter-spacing: .19em;
 }
 .note-rule { width: 44px; height: 1px; background: #8c6449; }
-.note-index { margin-left: 36px; color: rgba(244,237,227,.32); }
+.note-index { margin-left: 36px; color: rgba(244,237,227,.6); }
 .hero-side-note {
   position: absolute; z-index: 5; right: 4.1%; top: 47%; writing-mode: vertical-rl;
-  color: rgba(245,238,228,.38); font-size: 8px; letter-spacing: .22em;
+  color: rgba(245,238,228,.7); font-size: 8px; letter-spacing: .22em;
 }
 .scroll-cue {
-  position: absolute; bottom: 40px; left: 10.4%; display: flex; align-items: center;
-  gap: 12px; color: rgba(244,237,227,.5); font-size: 8px; letter-spacing: .17em;
+  position: absolute; z-index: 5; bottom: 40px; left: 10.4%; display: flex; align-items: center;
+  gap: 12px; color: rgba(244,237,227,.75); font-size: 8px; letter-spacing: .17em;
 }
 .cup-caption {
-  position: absolute; right: 12.4%; bottom: 47px; color: rgba(244,237,227,.48);
+  position: absolute; z-index: 5; right: 12.4%; bottom: 47px; color: rgba(244,237,227,.72);
   font-size: 8px; letter-spacing: .16em;
 }
 .cup-caption span { margin-right: 12px; color: #d2a276; }
@@ -143,12 +143,17 @@ h1, h2, blockquote { font-family: "Playfair Display", Georgia, serif; font-weigh
   background: radial-gradient(ellipse at 26% 50%, rgba(224,195,160,.35), transparent 43%), #eee4d6;
 }
 .story-index, .story-footer {
-  position: absolute; left: 7.1%; right: 7.1%; display: flex; justify-content: space-between;
-  color: rgba(241,230,215,.48); font-size: 8px; letter-spacing: .18em;
+  position: absolute; z-index: 5; left: 7.1%; right: 7.1%; display: flex; justify-content: space-between;
+  color: rgba(255,249,239,.94); font-size: 9px; letter-spacing: .16em;
 }
 .story-index { top: 112px; }
-.story-index span { color: rgba(241,230,215,.32); }
+.story-index span { color: rgba(255,249,239,.84); }
 .story-footer { bottom: 42px; }
+.hero-copy .eyebrow, .hero-note, .hero-side-note, .scroll-cue, .cup-caption,
+.story-index, .story-copy .eyebrow, .story-footer {
+  -webkit-text-stroke: .2px rgba(15,9,6,.82);
+  text-shadow: 0 1px 4px rgba(15,9,6,.86), 0 0 12px rgba(15,9,6,.55);
+}
 .story-copy { position: relative; z-index: 5; width: 47%; margin-left: 0; }
 .story-copy .eyebrow { margin-bottom: 24px; }
 .story-copy h2, .menu-heading h2, .food-intro h2, .visit-copy h2 {
@@ -174,7 +179,7 @@ h1, h2, blockquote { font-family: "Playfair Display", Georgia, serif; font-weigh
 }
 .craft-facts span { display: flex; align-items: center; gap: 7px; }
 .craft-facts b { color: #b17a50; font-size: 9px; font-weight: 500; }
-.story-cream .story-footer { color: rgba(49,37,29,.46); }
+.story-cream .story-index, .story-cream .story-footer { color: rgba(49,37,29,.78); }
 .craft-orbit {
   position: absolute; left: 4%; top: 26%; width: 330px; height: 330px; display: grid;
   place-items: center; border: 1px solid rgba(75,53,36,.12); border-radius: 50%;
@@ -200,7 +205,7 @@ h1, h2, blockquote { font-family: "Playfair Display", Georgia, serif; font-weigh
   position: absolute; z-index: 1; bottom: 23px; left: 24px;
   color: rgba(255,247,236,.9); font-size: 8px; letter-spacing: .2em;
 }
-.signature-copy { position: relative; z-index: 2; max-width: 500px; }
+.signature-copy { position: relative; z-index: 5; max-width: 500px; }
 .signature-copy .eyebrow { color: #9a704d; }
 .signature-copy h2 {
   margin: 0; font: 500 clamp(54px, 6.2vw, 84px)/.98 "Playfair Display", Georgia, serif;
@@ -489,12 +494,49 @@ h1, h2, blockquote { font-family: "Playfair Display", Georgia, serif; font-weigh
   color: #f4ede3; background: transparent; font-size: 9px; cursor: pointer;
   pointer-events: auto;
 }
-.coffee-scene-layer[data-active-scene="latte-art"] ~ main #craft .story-copy-right,
-.coffee-scene-layer[data-active-scene="latte-art"] ~ main #craft .story-copy-right .eyebrow,
-.coffee-scene-layer[data-active-scene="latte-art"] ~ main #craft .story-copy-right > p:not(.eyebrow),
-.coffee-scene-layer[data-active-scene="latte-art"] ~ main #craft .craft-facts {
-  color: #f4ede3; text-shadow: 0 2px 14px rgba(24,15,10,.5);
+.site-shell[data-video-scene] #story .story-index,
+.site-shell[data-video-scene] #story .story-copy,
+.site-shell[data-video-scene] #story .story-footer,
+.site-shell[data-video-scene] #craft .story-index,
+.site-shell[data-video-scene] #craft .story-copy-right,
+.site-shell[data-video-scene] #craft .story-footer,
+.site-shell[data-video-scene] #craft .craft-facts {
+  color: rgba(255,249,239,.88);
+  text-shadow: 0 2px 14px rgba(18,11,7,.82);
   transition: color .25s ease, text-shadow .25s ease;
+}
+.site-shell[data-video-scene] #story .story-index span,
+.site-shell[data-video-scene] #craft .story-index span {
+  color: rgba(255,249,239,.72);
+}
+.site-shell[data-video-scene] #story .story-copy .eyebrow,
+.site-shell[data-video-scene] #craft .story-copy-right .eyebrow {
+  color: #f0c49a;
+}
+.site-shell[data-video-scene] #story .story-copy h2 em,
+.site-shell[data-video-scene] #craft .story-copy-right h2 em {
+  color: #fff5e8;
+  -webkit-text-stroke: .3px rgba(15,9,6,.72);
+}
+.site-shell[data-video-scene="pour"] #home .hero-copy,
+.site-shell[data-video-scene="pour"] #home .hero-side-note,
+.site-shell[data-video-scene="pour"] #home .scroll-cue,
+.site-shell[data-video-scene="pour"] #home .cup-caption {
+  color: rgba(255,249,239,.88);
+  text-shadow: 0 2px 14px rgba(18,11,7,.82);
+}
+.site-shell[data-video-scene="pour"] #home .hero-description,
+.site-shell[data-video-scene="pour"] #home .text-link,
+.site-shell[data-video-scene="pour"] #home .hero-note .note-index,
+.site-shell[data-video-scene] #story .story-copy > p:not(.eyebrow),
+.site-shell[data-video-scene] #craft .story-copy-right > p:not(.eyebrow) {
+  color: rgba(255,249,239,.88);
+}
+.site-shell[data-video-scene] #craft .craft-facts span {
+  color: #f4ede3;
+}
+.site-shell[data-video-scene] #craft .craft-facts b {
+  color: #f0c49a;
 }
 .video-diagnostics { position: fixed; z-index: 1000; left: 16px; bottom: 16px; pointer-events: auto; }
 .video-diagnostics-toggle, .video-diagnostics-heading button {

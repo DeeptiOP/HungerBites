@@ -490,6 +490,13 @@ export default function VideoScene() {
   const [playback, setPlayback] = useState({});
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
+  useEffect(() => {
+    const siteShell = sceneRef.current?.closest(".site-shell");
+    return () => {
+      if (siteShell) delete siteShell.dataset.videoScene;
+    };
+  }, []);
+
   const handleScrollProgress = useCallback((progress) => {
     if (progress >= LATTE_PRELOAD_START && !latteRequestedRef.current) {
       latteRequestedRef.current = true;
@@ -499,6 +506,14 @@ export default function VideoScene() {
     const primarySceneId =
       progress >= 1 ? null : progress < FADE_MIDDLE ? POUR_ID : LATTE_ID;
     setActiveSceneId(primarySceneId);
+    const siteShell = sceneRef.current?.closest(".site-shell");
+    if (siteShell) {
+      if (primarySceneId) {
+        siteShell.dataset.videoScene = primarySceneId;
+      } else {
+        delete siteShell.dataset.videoScene;
+      }
+    }
     if (sceneRef.current) {
       sceneRef.current.dataset.scrollProgress = progress.toFixed(3);
     }
