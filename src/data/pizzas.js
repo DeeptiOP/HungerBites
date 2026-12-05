@@ -1,0 +1,76 @@
+const pizzaAsset = (id, name, filename, description, price, category) =>
+  Object.freeze({
+    id,
+    name,
+    image: `/images/pizzas/${filename}`,
+    description,
+    price,
+    category,
+  });
+
+export const pizzas = Object.freeze([
+  pizzaAsset(
+    "margherita",
+    "Margherita",
+    "Margherita.png",
+    "San Marzano tomato, fior di latte, basil, and a little olive oil.",
+    12.5,
+    "Classic",
+  ),
+  pizzaAsset(
+    "farmhouse",
+    "Farmhouse",
+    "Farmhouse.png",
+    "Roasted vegetables, mushrooms, peppers, and melted mozzarella.",
+    14.5,
+    "Vegetarian",
+  ),
+  pizzaAsset(
+    "pepperoni",
+    "Pepperoni",
+    "Pepperoni.png",
+    "Crisp pepperoni, mozzarella, and a slow-simmered tomato base.",
+    14,
+    "Classic",
+  ),
+  pizzaAsset(
+    "bbq-chicken",
+    "BBQ Chicken",
+    "BBQ Chicken.png",
+    "Smoky barbecue chicken, red onion, and stretchy mozzarella.",
+    15.5,
+    "Chicken",
+  ),
+  pizzaAsset(
+    "paneer-tikka",
+    "Paneer Tikka",
+    "Paneer Tikka.png",
+    "Tandoori-spiced paneer, peppers, and a bright mint finish.",
+    14.5,
+    "Vegetarian",
+  ),
+  pizzaAsset(
+    "mexican",
+    "Mexican",
+    "Mexican.png",
+    "Spiced vegetables, jalapeño, corn, and a punchy salsa.",
+    13.5,
+    "Vegetarian",
+  ),
+  pizzaAsset(
+    "cheese-burst",
+    "Cheese Burst",
+    "Cheese Burst.png",
+    "A golden crust filled with molten cheese and extra mozzarella.",
+    14,
+    "Cheese",
+  ),
+  pizzaAsset(
+    "supreme",
+    "Supreme",
+    "Supreme.png",
+    "Pepperoni, peppers, olives, mushrooms, and all the good stuff.",
+    16,
+    "Specialty",
+  ),
+]);
