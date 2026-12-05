@@ -51,8 +51,8 @@ navigation or shopping interactions.
 ## Pizza wheel
 
 `src/PizzaWheel.jsx` presents the eight local pizza images around a 180-degree
-arc, with the selected pizza enlarged in the center. The arc uses equal angular
-spacing, shallow 3D depth, and a restrained Y rotation; images use
+arc, with the selected pizza enlarged in the center. The arc uses even
+distance-based spacing, shallow 3D depth, and a restrained Y rotation; images use
 `object-fit: contain` so the transparent, full-pizza framing is not cropped or
 stretched. A ScrollTrigger pins the section for seven viewport-heights and maps
 progress to the nearest of eight stages. The wheel stays in the same viewport
@@ -127,12 +127,31 @@ npm run build
 npm run preview
 ```
 
+## Deploy the front end to Vercel
+
+The project is configured as a static Vite site in `vercel.json`. To deploy
+through GitHub:
+
+1. In Vercel, create a project and import `DeeptiOP/HungerBites`.
+2. Keep the project root as the Root Directory and use the `main` branch for
+   production deployments.
+3. Vercel uses the Vite preset, runs `npm run build`, and serves the `dist`
+   output directory. No environment variables or backend services are required
+   for this front-end demo.
+4. Deploy. Future pushes to `main` trigger production deployments; other
+   branches and pull requests can receive preview deployments.
+
+Vite copies the site's local files from `public/` into `dist/`, including the
+pizza images and MP4 videos. The shopping bag remains browser-memory-only; this
+deployment does not add checkout, payment, or server-side ordering.
+
 ## Project structure
 
 ```text
 .
 ├── index.html          # HTML entry point, page metadata, font loading
 ├── package.json        # Dependencies and npm scripts
+├── vercel.json         # Vite build and static output settings
 ├── public/
 │   ├── images/pizzas/  # Supplied transparent pizza PNGs
 │   └── videos/         # Expected MP4 video assets
