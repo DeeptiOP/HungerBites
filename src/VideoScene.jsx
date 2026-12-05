@@ -15,6 +15,7 @@ const FADE_END = 0.7;
 const FADE_MIDDLE = (FADE_START + FADE_END) / 2;
 const EXIT_START = 0.88;
 const LATTE_PRELOAD_START = 0.38;
+const VIDEO_FRAME_SCALE = 0.92;
 
 class SceneErrorBoundary extends Component {
   state = { hasError: false };
@@ -269,7 +270,7 @@ function VideoTexturePlane({
   }, [asset.id, reducedMotion, scrubRefs]);
 
   const aspect = frameSize[0] / frameSize[1] || 16 / 9;
-  const height = Math.max(viewport.height * 1.02, viewport.width / aspect);
+  const height = Math.max(viewport.height, viewport.width / aspect) * VIDEO_FRAME_SCALE;
   const width = height * aspect;
 
   return (
@@ -359,7 +360,7 @@ function VideoSceneContent({
         timeline
           .to(
             camera.position,
-            { x: -0.07, y: 0.02, z: 7.55, duration: FADE_START },
+            { x: -0.07, y: 0.02, z: 7.85, duration: FADE_START },
             0,
           )
           .to(
@@ -374,7 +375,7 @@ function VideoSceneContent({
           )
           .to(
             pourGroup.current.scale,
-            { x: 1.08, y: 1.08, z: 1, duration: FADE_START },
+            { x: 1.035, y: 1.035, z: 1, duration: FADE_START },
             0,
           )
           .to(
@@ -384,7 +385,7 @@ function VideoSceneContent({
           )
           .to(
             camera.position,
-            { x: 0.04, y: -0.02, z: 7.55, duration: 0.28 },
+            { x: 0.04, y: -0.02, z: 7.85, duration: 0.28 },
             FADE_END,
           )
           .to(
@@ -399,7 +400,7 @@ function VideoSceneContent({
           )
           .to(
             latteGroup.current.scale,
-            { x: 1.045, y: 1.045, z: 1, duration: 0.3 },
+            { x: 1.025, y: 1.025, z: 1, duration: 0.3 },
             FADE_START,
           )
           .to(
